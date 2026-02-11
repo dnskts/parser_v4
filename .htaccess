@@ -1,0 +1,16 @@
+# ============================================================
+# Apache: перенаправление всех запросов на index.php
+# Файлы из public/ и client/ отдаются напрямую (статика).
+# Остальное — через PHP-роутер.
+# ============================================================
+
+RewriteEngine On
+
+# Если запрашиваемый файл или директория существует — отдаём как есть
+# (это позволяет Apache отдавать статику: html, css, js, json)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Всё остальное → index.php (REST API и fallback)
+RewriteRule ^ index.php [L,QSA]
